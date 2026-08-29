@@ -1,0 +1,132 @@
+{
+  "name": "transfer_checking_to_savings",
+  "version": "1.0",
+  "inputs": {
+    "username": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string",
+      "secret": true
+    },
+    "member_id": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "target": {
+        "path": "/login"
+      },
+      "risk_level": "safe"
+    },
+    {
+      "action": "type",
+      "target": {
+        "by": "name",
+        "value": "username"
+      },
+      "input": "username",
+      "risk_level": "safe"
+    },
+    {
+      "action": "type",
+      "target": {
+        "by": "name",
+        "value": "password"
+      },
+      "input": "password",
+      "risk_level": "safe"
+    },
+    {
+      "action": "click",
+      "target": {
+        "by": "role",
+        "value": "button",
+        "name": "Login"
+      },
+      "risk_level": "safe"
+    },
+    {
+      "action": "type",
+      "target": {
+        "by": "name",
+        "value": "member_id"
+      },
+      "input": "member_id",
+      "risk_level": "safe"
+    },
+    {
+      "action": "click",
+      "target": {
+        "by": "role",
+        "value": "button",
+        "name": "Search"
+      },
+      "risk_level": "safe"
+    },
+    {
+      "action": "click",
+      "target": {
+        "by": "role",
+        "value": "button",
+        "name": "Transfer Money"
+      },
+      "risk_level": "safe"
+    },
+    {
+      "action": "type",
+      "target": {
+        "by": "name",
+        "value": "amount"
+      },
+      "input": "amount",
+      "risk_level": "risky"
+    },
+    {
+      "action": "click",
+      "target": {
+        "by": "role",
+        "value": "button",
+        "name": "Continue"
+      },
+      "risk_level": "risky"
+    },
+    {
+      "action": "click",
+      "target": {
+        "by": "role",
+        "value": "button",
+        "name": "Confirm Transfer"
+      },
+      "risk_level": "high_risk"
+    }
+  ],
+  "outputs": {
+    "new_checking_balance": {
+      "type": "number",
+      "source": {
+        "by": "id",
+        "value": "new-checking-balance"
+      }
+    },
+    "new_savings_balance": {
+      "type": "number",
+      "source": {
+        "by": "id",
+        "value": "new-savings-balance"
+      }
+    }
+  },
+  "success_checkpoint": {
+    "type": "element_present",
+    "target": {
+      "by": "id",
+      "value": "transfer-success"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[DEBUG] Current URL: http://127.0.0.1:8000/login
+
+--- Step 1 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/login
+
+INPUTS:
+  - name='username' type='text'
+  - name='password' type='password'
+BUTTONS:
+  - text='Login' value=''
+HEADING:
+  - Bank Login
+DECISION: {'action': 'type', 'target_name': 'username', 'value': 'testuser'}
+[DEBUG] Current URL: http://127.0.0.1:8000/login
+
+--- Step 2 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/login
+
+INPUTS:
+  - name='username' type='text'
+  - name='password' type='password'
+BUTTONS:
+  - text='Login' value=''
+HEADING:
+  - Bank Login
+DECISION: {'action': 'type', 'target_name': 'password', 'value': 'testpass123'}
+[DEBUG] Current URL: http://127.0.0.1:8000/login
+
+--- Step 3 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/login
+
+INPUTS:
+  - name='username' type='text'
+  - name='password' type='password'
+BUTTONS:
+  - text='Login' value=''
+HEADING:
+  - Bank Login
+DECISION: {'action': 'click', 'target_text': 'Login'}
+[DEBUG] Current URL: http://127.0.0.1:8000/search
+
+--- Step 4 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/search
+
+INPUTS:
+  - name='member_id' type='text'
+BUTTONS:
+  - text='Search' value=''
+HEADING:
+  - Member Search
+DECISION: {'action': 'type', 'target_name': 'member_id', 'value': '10001'}
+[DEBUG] Current URL: http://127.0.0.1:8000/search
+
+--- Step 5 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/search
+
+INPUTS:
+  - name='member_id' type='text'
+BUTTONS:
+  - text='Search' value=''
+HEADING:
+  - Member Search
+DECISION: {'action': 'click', 'target_text': 'Search'}
+[DEBUG] Current URL: http://127.0.0.1:8000/search
+
+--- Step 6 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/search
+
+BUTTONS:
+  - text='Transfer Money' value=''
+LINKS:
+  - text='Transfer Money'
+HEADING:
+  - Aditya Kumar
+DECISION: {'action': 'click', 'target_text': 'Transfer Money'}
+[DEBUG] Current URL: http://127.0.0.1:8000/transfer/10001
+
+--- Step 7 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/transfer/10001
+
+INPUTS:
+  - name='amount' type='text'
+BUTTONS:
+  - text='Continue' value=''
+HEADING:
+  - Transfer Money for Aditya Kumar
+DECISION: {'action': 'type', 'target_name': 'amount', 'value': '100'}
+[DEBUG] Current URL: http://127.0.0.1:8000/transfer/10001
+
+--- Step 8 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/transfer/10001
+
+INPUTS:
+  - name='amount' type='text'
+BUTTONS:
+  - text='Continue' value=''
+HEADING:
+  - Transfer Money for Aditya Kumar
+DECISION: {'action': 'click', 'target_text': 'Continue'}
+[DEBUG] Current URL: http://127.0.0.1:8000/transfer/10001
+
+--- Step 9 ---
+OBSERVATION:
+ URL: http://127.0.0.1:8000/transfer/10001
+
+BUTTONS:
+  - text='Confirm Transfer' value='confirm'
+  - text='Cancel' value='cancel'
+HEADING:
+  - Confirm Transfer
+DECISION: {'action': 'finish', 'reason': "The 'Confirm Transfer' button is visible, which completes the goal."}
+
+
+=== DISCOVERY RESULT ===
+Status: reached_high_risk_step
+Detail: The 'Confirm Transfer' button is visible, which completes the goal.
+Recorded actions:
+  {'action': 'type', 'target_name': 'username', 'value': 'testuser'}
+  {'action': 'type', 'target_name': 'password', 'value': 'testpass123'}
+  {'action': 'click', 'target_text': 'Login'}
+  {'action': 'type', 'target_name': 'member_id', 'value': '10001'}
+  {'action': 'click', 'target_text': 'Search'}
+  {'action': 'click', 'target_text': 'Transfer Money'}
+  {'action': 'type', 'target_name': 'amount', 'value': '100'}
+  {'action': 'click', 'target_text': 'Continue'}
+
+Press Enter to close the browser...
